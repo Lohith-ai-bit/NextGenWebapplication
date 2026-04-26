@@ -1,12 +1,13 @@
 {
-  "name": "disasteraid-backend",
+  "name": "nextgen-webapplication",
   "version": "1.0.0",
-  "description": "DisasterAid System REST API",
+  "description": "NextGen WebApplication - Full Stack (Express + React)",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
     "dev": "node src/index.js",
-    "build": "echo 'Build complete'"
+    "build": "echo 'Backend ready'",
+    "build:all": "npm run build --prefix ../frontend && echo 'Build complete'"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

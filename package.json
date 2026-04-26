@@ -1,12 +1,14 @@
 {
   "name": "nextgen-webapplication",
   "version": "1.0.0",
-  "description": "NextGen WebApplication - Full stack application",
+  "description": "NextGen WebApplication - Full Stack Application",
   "main": "backend/src/index.js",
+  "type": "commonjs",
   "scripts": {
-    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-    "start": "npm start --prefix backend",
-    "build": "npm run build --prefix backend && npm run build --prefix frontend"
+    "install-deps": "npm install --prefix ./backend && npm install --prefix ./frontend",
+    "dev": "npm start --prefix ./backend",
+    "build": "npm run build --prefix ./frontend && npm run build --prefix ./backend",
+    "start": "npm start --prefix ./backend"
   },
   "keywords": ["nextgen", "webapplication"],
   "author": "",
