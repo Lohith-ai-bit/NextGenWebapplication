@@ -1,0 +1,14 @@
+{
+  "name": "nextgen-webapplication",
+  "version": "1.0.0",
+  "description": "NextGen WebApplication - Full stack application",
+  "main": "backend/src/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "start": "npm start --prefix backend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend"
+  },
+  "keywords": ["nextgen", "webapplication"],
+  "author": "",
+  "license": "MIT"
+}

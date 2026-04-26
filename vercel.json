@@ -1,31 +1,28 @@
 {
   "version": 2,
-  "buildCommand": "cd backend && npm install && cd ../frontend && npm install",
-  "installCommand": "npm install",
   "framework": "other",
-  "public": false,
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "backend/api/:path*"
-    }
-  ],
+  "buildCommand": "npm install",
+  "installCommand": "npm install --prefix ./backend && npm install --prefix ./frontend",
+  "outputDirectory": "./frontend/dist",
   "functions": {
-    "backend/api/index.js": {
+    "backend/api/*.js": {
       "runtime": "nodejs18.x",
+      "memory": 1024,
       "maxDuration": 60
     }
   },
-  "env": {
-    "NODE_ENV": "production"
-  },
-  "env_": {
-    "development": {
-      "NODE_ENV": "development",
-      "FRONTEND_URL": "http://localhost:5173"
+  "routes": [
+    {
+      "src": "^/api/(.*)",
+      "dest": "/backend/api/index.js"
     },
-    "production": {
-      "NODE_ENV": "production"
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/dist/index.html"
     }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "FRONTEND_URL": "@FRONTEND_URL"
   }
 }
